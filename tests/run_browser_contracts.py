@@ -164,18 +164,18 @@ def run_case(browser, origin, case, blocked_hosts, timeout_error):
                 "noscript [lang=ko]"
             ).is_visible()
 
-        for key, selector in (("main", ".cta-row a"), ("footer", ".foot-left a")):
-            cta = page.locator(selector)
-            label = cta.locator("[data-i18n]")
-            expected_label = label.text_content() == expected[key + "_cta"]
-            try:
-                cta.click()
-                page.wait_for_url(landing + "#pilot")
-            except timeout_error:
-                checks[key + "_cta"] = False
-            else:
-                checks[key + "_cta"] = expected_label
-            page.goto(landing, wait_until="domcontentloaded")
+        checks["no_hero_alpha_link"] = (
+            page.locator('#hero a[href="#pilot"], #hero .cta-row').count() == 0
+        )
+        footer = page.locator(".foot-left a")
+        label = footer.locator("[data-i18n]").text_content()
+        try:
+            footer.click()
+            page.wait_for_url(landing + "#pilot")
+        except timeout_error:
+            checks["footer_link"] = False
+        else:
+            checks["footer_link"] = label == expected["footer_link"]
 
         checks.update(
             no_public_join_request=not join_requests,

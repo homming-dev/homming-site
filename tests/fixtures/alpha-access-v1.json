@@ -10,8 +10,7 @@
         "lang": "en",
         "title": "Homming alpha",
         "instruction": "The Homming alpha is by invitation only. If you received an invitation, open the link in your invitation message.",
-        "main_cta": "About the Homming alpha",
-        "footer_cta": "Alpha information"
+        "footer_link": "Alpha information"
       }
     },
     {
@@ -23,8 +22,7 @@
         "lang": "ko",
         "title": "호밍 알파 테스트",
         "instruction": "호밍 알파 테스트는 초대받은 분만 참여할 수 있습니다. 초대를 받으셨다면 안내 메시지의 링크를 열어 주세요.",
-        "main_cta": "호밍 알파 테스트 안내",
-        "footer_cta": "알파 테스트 안내"
+        "footer_link": "알파 테스트 안내"
       }
     },
     {
@@ -36,8 +34,7 @@
         "lang": "en",
         "title": "Homming alpha",
         "instruction": "The Homming alpha is by invitation only. If you received an invitation, open the link in your invitation message.",
-        "main_cta": "About the Homming alpha",
-        "footer_cta": "Alpha information"
+        "footer_link": "Alpha information"
       }
     }
   ]

@@ -49,9 +49,10 @@ Scrape Shield -> Email Address Obfuscation for the zone.
 
 The public landing directs invited guests to the link in their invitation
 message. The browser checks cover the English desktop and Korean mobile
-notices, the bilingual fallback without JavaScript, and both links to the
-notice. They check that the landing exposes no signup controls or public
-onboarding links and initiates no signup or write requests.
+notices, the bilingual fallback without JavaScript, and the footer link to the
+notice. They check that the hero has no alpha link and that the landing exposes
+no signup controls or public onboarding links and initiates no signup or write
+requests.
 
 Use an existing Python environment with Playwright and an installed Chromium
 executable. The command does not install a browser. Choose a new output directory

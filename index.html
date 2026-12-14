@@ -226,7 +226,7 @@
       transform: translateY(110%);
       animation: rise-in 1.4s cubic-bezier(.2,.75,.2,1) forwards;
     }
-    .intro .lede, .intro .cta-row{
+    .intro .lede{
       opacity: 0; transform: translateY(12px);
       animation: rise 1.4s cubic-bezier(.2,.7,.2,1) 1.3s forwards;
     }
@@ -323,19 +323,6 @@
   .lang button:focus-visible{outline:2px solid var(--ink-900); outline-offset:2px}
   @media (max-width: 600px){ .status{display:none;} }
 
-  /* ── Hero call to action ── */
-  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
-  .cta{
-    display:inline-flex; align-items:center; gap:10px;
-    padding:14px 22px; border-radius:999px; text-decoration:none;
-    background:var(--ink-900); color:var(--cream);
-    font-family:var(--sans); font-weight:600; font-size:15px; letter-spacing:-0.005em;
-    transition: transform .4s ease, background .4s ease;
-  }
-  .cta:hover{transform:translateY(-1px); background:var(--ink-700);}
-  .cta .arrow{display:inline-block; transition: transform .4s cubic-bezier(.2,.7,.2,1);}
-  .cta:hover .arrow{transform:translateY(3px);}
-
   /* ── Alpha invitation notice ── */
   .pilot{position:relative; z-index:5; padding:64px clamp(24px, 4vw, 56px) 96px; scroll-margin-top:8px;}
   .pilot .inner{max-width:1100px; margin:0 auto; padding:0 8px;}
@@ -387,9 +374,6 @@
         <span class="line"><span class="word-anim" style="animation-delay: 0.75s" data-i18n="h1c">that shape our lives.</span></span>
       </h1>
       <p class="lede" data-i18n="lede">Homming is a technology company building thoughtful, AI-powered experiences that help people live more meaningfully — with themselves, and with the people who matter most.</p>
-      <div class="cta-row">
-        <a class="cta" href="#pilot" data-event="pilot_open"><span data-i18n="cta">About the Homming alpha</span> <span class="arrow" aria-hidden="true">↓</span></a>
-      </div>
     </main>
 
     <footer class="foot">
@@ -584,7 +568,7 @@
       eyebrow: "A stealth technology studio",
       h1a: "Designing the", h1b: "<em>relationships</em>", h1c: "that shape our lives.",
       lede: "Homming is a technology company building thoughtful, AI-powered experiences that help people live more meaningfully — with themselves, and with the people who matter most.",
-      cta: "About the Homming alpha", footlink: "Alpha information",
+      footlink: "Alpha information",
       "p.title": "Homming alpha",
       "p.lede": "The Homming alpha is by invitation only. If you received an invitation, open the link in your invitation message."
     },
@@ -593,7 +577,7 @@
       eyebrow: "아직은 조용한 기술 스튜디오",
       h1a: "삶을 이루는", h1b: "<em>관계</em>를", h1c: "설계합니다.",
       lede: "호밍은 사람이 자기 자신과, 그리고 가장 소중한 사람들과 더 깊이 이어져 살도록 돕는 AI를 만드는 회사입니다.",
-      cta: "호밍 알파 테스트 안내", footlink: "알파 테스트 안내",
+      footlink: "알파 테스트 안내",
       "p.title": "호밍 알파 테스트",
       "p.lede": "호밍 알파 테스트는 초대받은 분만 참여할 수 있습니다. 초대를 받으셨다면 안내 메시지의 링크를 열어 주세요."
     }
