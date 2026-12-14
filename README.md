@@ -45,17 +45,13 @@ If you ever see that placeholder again, turn off
 Scrape Shield -> Email Address Obfuscation for the zone.
 
 
-## Pilot form checks
+## Alpha entry checks
 
-`index.html` accepts general email addresses and requires the unchecked consent
-box before submission. The existing API still receives the field named `gmail`.
-See `docs/pilot-form-fix.md` for scope and the separately reviewed legal drafts.
-
-The three registered privacy checks exercise disabled JavaScript (button and
-Enter) and a failed signup-handler initialization. They verify that the form
-cannot accept input or submit email, role, or consent through a native URL query
-before its submission handler is ready. They use synthetic inputs, block all
-external requests, and do not simulate a successful signup.
+The public landing directs invited guests to the link in their invitation
+message. The browser checks cover the English desktop and Korean mobile
+notices, the bilingual fallback without JavaScript, and both links to the
+notice. They check that the landing exposes no signup controls or public
+onboarding links and initiates no signup or write requests.
 
 Use an existing Python environment with Playwright and an installed Chromium
 executable. The command does not install a browser. Choose a new output directory
@@ -69,5 +65,6 @@ python tests/run_browser_contracts.py \
 
 The command exits with `0` for three passing contracts, `1` for a contract
 failure, or `2` for a runner/environment error. The result records source and
-fixture hashes. These checks do not cover live signup acceptance, email delivery,
-Google registration, or the complete form-validation matrix.
+fixture hashes. All external requests are blocked. These checks cover the
+public notice only. The old form fixtures remain in the repository as historical
+evidence.

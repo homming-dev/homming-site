@@ -1,5 +1,8 @@
 # Pilot form correction (HOMM-442)
 
+Historical record for the former public signup form. The landing now shows an
+invitation-only alpha notice, with current checks described in the root README.
+
 The form accepts ordinary email addresses and makes the required consent explicit.
 Consent names the submitted email and participant role, pilot invitations, and
 Google connection preparation. The checkbox starts unchecked. The existing
@@ -32,8 +35,8 @@ Evaluation case groups: `email-*`, `malformed`, `missing-role`,
 The local evidence directory is
 `/Users/ryan/homming/.sharkly-migration/landing-safe-20261016`.
 `form-cases-current-final.json` registers the 14 form checks.
-The repository retains `experiments/tasks/golden-v1.json`, its fixture, and
-`tests/run_browser_contracts.py` from the previously reviewed privacy correction.
+The repository retains `experiments/tasks/golden-v1.json` and its fixture.
+Use a revision with the former form to replay that version of the browser runner.
 The current-base comparison uses a copy whose fault target matches both revisions.
 The copies use the same expectations before and after the change. The upstream
 form passes 5 of 14 form checks and 0 of 3 privacy checks. The corrected form
