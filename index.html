@@ -226,7 +226,7 @@
       transform: translateY(110%);
       animation: rise-in 1.4s cubic-bezier(.2,.75,.2,1) forwards;
     }
-    .intro .lede, .intro .cta-row{
+    .intro .lede{
       opacity: 0; transform: translateY(12px);
       animation: rise 1.4s cubic-bezier(.2,.7,.2,1) 1.3s forwards;
     }
@@ -323,79 +323,21 @@
   .lang button:focus-visible{outline:2px solid var(--ink-900); outline-offset:2px}
   @media (max-width: 600px){ .status{display:none;} }
 
-  /* ── Hero call to action ── */
-  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
-  .cta{
-    display:inline-flex; align-items:center; gap:10px;
-    padding:14px 22px; border-radius:999px; text-decoration:none;
-    background:var(--ink-900); color:var(--cream);
-    font-family:var(--sans); font-weight:600; font-size:15px; letter-spacing:-0.005em;
-    transition: transform .4s ease, background .4s ease;
-  }
-  .cta:hover{transform:translateY(-1px); background:var(--ink-700);}
-  .cta .arrow{display:inline-block; transition: transform .4s cubic-bezier(.2,.7,.2,1);}
-  .cta:hover .arrow{transform:translateY(3px);}
-
-  /* ── Pilot sign-up: the second screen, same stage ── */
-  .pilot{position:relative; z-index:5; padding: 64px clamp(24px, 4vw, 56px) 96px; scroll-margin-top:8px;}
-  .pilot .inner{max-width:1100px; margin:0 auto; padding:0 8px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,540px); gap:40px clamp(32px, 6vw, 96px); align-items:start;}
-  .pilot h2{font-family:var(--serif); font-weight:300; font-optical-sizing:auto; font-size:clamp(40px, 6vw, 84px); line-height:1.0; letter-spacing:-0.03em; margin:0 0 24px; color:var(--ink-900); text-wrap:balance;}
-  .pilot h2 em{font-style:italic; font-weight:400;}
-  .pilot .lede{max-width:480px; margin:0 0 28px;}
-  .kakao{
-    display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; text-decoration:none;
-    background:#FEE500; color:#191919; font-family:var(--sans); font-weight:600; font-size:15px;
-    border:1px solid rgba(26,22,20,0.12); transition: transform .4s ease;
-  }
-  .kakao:hover{transform:translateY(-1px);}
-  .kakao .arrow{display:inline-block; transition: transform .4s cubic-bezier(.2,.7,.2,1);}
-  .kakao:hover .arrow{transform:translateX(4px);}
-  .pilot .note{font-family:var(--sans); font-size:14px; line-height:1.5; color:var(--ink-500); margin:12px 0 0; max-width:420px;}
-  .card{
-    background:rgba(251,247,241,0.74); border:1px solid rgba(26,22,20,0.14); border-radius:24px; padding:28px 24px;
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    font-family:var(--sans); font-size:18px; line-height:1.55;
-  }
-  .card label.field{display:block; font-weight:600; margin-bottom:8px}
-  .card .hint{display:block; font-size:15px; color:var(--ink-500); font-weight:400; margin-top:2px}
-  .card input[type=email]{width:100%; height:56px; padding:0 16px; font-size:18px; font-family:var(--sans); border:1.5px solid var(--ink-300); border-radius:14px; background:#fff; color:var(--ink-900);}
-  .card input[type=email]:focus{outline:3px solid var(--sun); outline-offset:1px; border-color:var(--ink-700)}
-  .card fieldset{border:0; padding:0; margin:22px 0 0}
-  .card #signup-fields{margin:0; min-width:0}
-  .card legend{font-weight:600; margin-bottom:10px; padding:0}
-  .choices{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-  .choice{position:relative}
-  .choice input{position:absolute; opacity:0; pointer-events:none}
-  .choice span{display:flex; align-items:center; justify-content:center; min-height:56px; padding:8px; border:1.5px solid var(--ink-300); border-radius:14px; background:#fff; font-weight:600; cursor:pointer; text-align:center;}
-  .choice input:checked + span{border-color:var(--ink-900); background:var(--butter); box-shadow:inset 0 0 0 1.5px var(--ink-900)}
-  .choice input:focus-visible + span{outline:3px solid var(--sun); outline-offset:2px}
-  .consent{margin-top:22px; border-top:1px solid rgba(26,22,20,0.14); padding-top:18px}
-  .consent dl{margin:0 0 16px; font-size:15px; color:var(--ink-700); display:grid; grid-template-columns:auto 1fr; gap:6px 14px}
-  .consent dt{font-weight:600; color:var(--ink-900)}
-  .consent dd{margin:0}
-  .check{display:flex; gap:12px; align-items:flex-start; font-weight:600; cursor:pointer}
-  .check input{width:24px; height:24px; margin:3px 0 0; accent-color:var(--ink-900); flex:none}
-  .send{margin-top:22px; width:100%; min-height:58px; border:0; border-radius:999px; cursor:pointer; background:var(--ink-900); color:var(--cream); font-family:var(--sans); font-size:17px; font-weight:600; transition: background .4s ease;}
-  .send:hover{background:var(--ink-700)}
-  .send:focus-visible{outline:3px solid var(--sun); outline-offset:3px}
-  .send[disabled]{opacity:0.55; cursor:wait}
-  .msg{margin:12px 0 0; font-size:15px; min-height:1.5em; color:var(--ink-700)}
-  .msg.error{color:#B3261E; font-weight:600}
-  .done{display:none; text-align:center; padding:12px 4px}
-  .done h3{font-family:var(--serif); font-weight:300; font-size:32px; margin:0 0 8px; letter-spacing:-0.02em}
-  .done p{margin:0; color:var(--ink-700)}
-  form.sent{display:none}
-  form.sent + .done{display:block}
-  @media (max-width: 860px){ .pilot .inner{grid-template-columns:1fr;} .pilot{padding-top:40px;} }
+  /* ── Alpha invitation notice ── */
+  .pilot{position:relative; z-index:5; padding:64px clamp(24px, 4vw, 56px) 96px; scroll-margin-top:8px;}
+  .pilot .inner{max-width:1100px; margin:0 auto; padding:0 8px;}
+  .pilot h2{font-family:var(--serif); font-weight:300; font-optical-sizing:auto; font-size:clamp(36px, 5vw, 64px); line-height:1.08; letter-spacing:-0.03em; margin:0 0 20px; color:var(--ink-900); text-wrap:balance;}
+  .pilot .lede{max-width:540px; margin:0;}
+  .pilot noscript p{margin-top:16px;}
+  @media (max-width:860px){ .pilot{padding-top:40px;} }
 
   /* ── Korean: the same composition, with a Korean serif and no italics (Hangul has none) ── */
   html[lang="ko"]{ --serif:"Nanum Myeongjo","Apple Myungjo","Noto Serif KR",Georgia,serif; --sans:"Instrument Sans","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; }
   html[lang="ko"] body{word-break:keep-all;}
   html[lang="ko"] h1.hh{font-weight:400; letter-spacing:-0.02em; line-height:1.08; font-size:clamp(44px, 9vw, 136px);}
-  html[lang="ko"] h1.hh em, html[lang="ko"] .pilot h2 em{font-style:normal; font-weight:700; color:var(--ember); -webkit-text-fill-color:currentColor; -webkit-text-stroke:0;}
+  html[lang="ko"] h1.hh em{font-style:normal; font-weight:700; color:var(--ember); -webkit-text-fill-color:currentColor; -webkit-text-stroke:0;}
   html[lang="ko"] .lede{font-style:normal; font-weight:400;}
-  html[lang="ko"] .pilot h2{font-weight:400; line-height:1.15; letter-spacing:-0.02em; font-size:clamp(34px, 5vw, 68px);}
-  html[lang="ko"] .done h3{font-weight:400;}
+  html[lang="ko"] .pilot h2{font-weight:400; line-height:1.15; letter-spacing:-0.02em; font-size:clamp(32px, 5vw, 56px);}
 </style>
 </head>
 <body>
@@ -432,13 +374,10 @@
         <span class="line"><span class="word-anim" style="animation-delay: 0.75s" data-i18n="h1c">that shape our lives.</span></span>
       </h1>
       <p class="lede" data-i18n="lede">Homming is a technology company building thoughtful, AI-powered experiences that help people live more meaningfully — with themselves, and with the people who matter most.</p>
-      <div class="cta-row">
-        <a class="cta" href="#pilot" data-event="pilot_open"><span data-i18n="cta">Join the Homming pilot</span> <span class="arrow" aria-hidden="true">↓</span></a>
-      </div>
     </main>
 
     <footer class="foot">
-      <div class="foot-left"><a class="pilot-link" href="#pilot" data-event="pilot_open"><span data-i18n="footlink">Join the pilot</span> &rarr;</a></div>
+      <div class="foot-left"><a class="pilot-link" href="#pilot" data-event="pilot_open"><span data-i18n="footlink">Alpha information</span> &rarr;</a></div>
       <div class="foot-center">
         <a class="contact" href="mailto:" data-user="hello" data-domain="homm.ing" title="Click to copy · Option-click to open your mail app" aria-label="Copy the homming contact address to clipboard" data-event="contact_copy"><span class="mail"><span class="m-local">&#104;&#101;&#108;&#108;&#111;</span><span class="m-at">&#64;</span><span class="m-domain">&#104;&#111;&#109;&#109;&#46;&#105;&#110;&#103;</span></span> <span class="arrow">→</span></a>
       </div>
@@ -451,47 +390,9 @@
 
 <section class="pilot" id="pilot" aria-labelledby="pilot-title">
   <div class="inner">
-    <div class="pilot-copy">
-      <div class="eyebrow"><span class="rule"></span> <span data-i18n="p.eyebrow">Homming pilot · October 2026</span></div>
-      <h2 id="pilot-title" data-i18n="p.title">Join the <em>Homming</em> pilot</h2>
-      <p class="lede" data-i18n="p.lede">Homming is an AI on KakaoTalk that keeps a parent and their grown child in touch. Leave your email and we will contact you about the pilot.</p>
-      <a class="kakao" href="https://pf.kakao.com/_xhvmaX/friend" target="_blank" rel="noopener" data-event="kakao_open"><span data-i18n="p.kakao">Add Homming on KakaoTalk</span> <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="note" data-i18n="p.note">Once we reach you, we send your connection code in that chat. Until then Homming only says hello.</p>
-    </div>
-    <div class="card">
-      <form id="signup" novalidate>
-        <p class="msg error" id="signup-unavailable" role="status" data-i18n="m.unavailable">The request form is not ready. Reload the page to try again. <span lang="ko">신청 폼이 준비되지 않았습니다. 페이지를 새로고침해 주세요.</span></p>
-        <noscript><p class="note"><span lang="en">Enable JavaScript to send a pilot request.</span> <span lang="ko">파일럿 테스트 신청을 보내려면 JavaScript를 켜 주세요.</span></p></noscript>
-        <fieldset id="signup-fields" disabled>
-        <label class="field" for="email"><span data-i18n="f.email">Email address</span>
-          <span class="hint" id="email-hint" data-i18n="f.emailHint">Use an email address where we can reach you</span>
-        </label>
-        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" data-i18n-ph="f.emailPh" aria-describedby="email-hint msg" required>
-        <fieldset>
-          <legend data-i18n="f.who">Who will use it?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="role" value="senior" required><span data-i18n="f.senior">The parent</span></label>
-            <label class="choice"><input type="radio" name="role" value="child"><span data-i18n="f.child">The grown child</span></label>
-          </div>
-        </fieldset>
-        <div class="consent">
-          <dl id="signup-disclosure">
-            <dt data-i18n="c.what">We collect</dt><dd data-i18n="c.whatV">your email address, and whether you are the parent or the child</dd>
-            <dt data-i18n="c.why">We use it for</dt><dd data-i18n="c.whyV">pilot invitations and preparing the Google connection</dd>
-            <dt data-i18n="c.keep">We keep it</dt><dd data-i18n="c.keepV">until the pilot ends, then delete it</dd>
-            <dt data-i18n="c.no">Consent</dt><dd data-i18n="c.noV">Consent is required to submit this form.</dd>
-          </dl>
-          <label class="check"><input type="checkbox" name="consent" id="consent" aria-describedby="signup-disclosure msg" required> <span data-i18n="c.agree">I agree to Homming using my email and role for pilot invitations and Google connection preparation (required).</span></label>
-        </div>
-        <button type="submit" class="send" id="send" data-i18n="f.send">Sign up</button>
-        </fieldset>
-        <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      </form>
-      <div class="done" id="done" tabindex="-1">
-        <h3 data-i18n="p.done">You are signed up</h3>
-        <p data-i18n="p.doneSub">We will be in touch before it starts. Thank you.</p>
-      </div>
-    </div>
+    <h2 id="pilot-title" data-i18n="p.title">Homming alpha</h2>
+    <p class="lede" data-i18n="p.lede">The Homming alpha is by invitation only. If you received an invitation, open the link in your invitation message.</p>
+    <noscript><p class="lede" lang="ko">호밍 알파 테스트는 초대받은 분만 참여할 수 있습니다. 초대를 받으셨다면 안내 메시지의 링크를 열어 주세요.</p></noscript>
   </div>
 </section>
 
@@ -667,60 +568,18 @@
       eyebrow: "A stealth technology studio",
       h1a: "Designing the", h1b: "<em>relationships</em>", h1c: "that shape our lives.",
       lede: "Homming is a technology company building thoughtful, AI-powered experiences that help people live more meaningfully — with themselves, and with the people who matter most.",
-      cta: "Join the Homming pilot", footlink: "Join the pilot",
-      "p.eyebrow": "Homming pilot · October 2026",
-      "p.title": "Join the <em>Homming</em> pilot",
-      "p.lede": "Homming is an AI on KakaoTalk that keeps a parent and their grown child in touch. Leave your email and we will contact you about the pilot.",
-      "p.kakao": "Add Homming on KakaoTalk",
-      "p.note": "Once we reach you, we send your connection code in that chat. Until then Homming only says hello.",
-      "f.email": "Email address", "f.emailHint": "Use an email address where we can reach you", "f.emailPh": "you@example.com",
-      "f.who": "Who will use it?", "f.senior": "The parent", "f.child": "The grown child",
-      "c.what": "We collect", "c.whatV": "your email address, and whether you are the parent or the child",
-      "c.why": "We use it for", "c.whyV": "pilot invitations and preparing the Google connection",
-      "c.keep": "We keep it", "c.keepV": "until the pilot ends, then delete it",
-      "c.no": "Consent", "c.noV": "Consent is required to submit this form.",
-      "c.agree": "I agree to Homming using my email and role for pilot invitations and Google connection preparation (required).",
-      "f.send": "Sign up",
-      "p.done": "You are signed up", "p.doneSub": "We will be in touch before it starts. Thank you.",
-      "m.email": "Enter a valid email address, up to 254 characters.",
-      "m.unavailable": "The request form is not ready. Reload the page to try again.",
-      "m.role": "Please pick whether you are the parent or the grown child.",
-      "m.consent": "Please agree to the use of your email and role described above before sending.",
-      "m.sending": "Sending…",
-      "m.429": "Please try again in a moment.",
-      "m.400": "Please check what you entered.",
-      "m.fail": "We could not take the sign-up right now. Please try again shortly.",
-      "m.net": "Please check your connection and try again."
+      footlink: "Alpha information",
+      "p.title": "Homming alpha",
+      "p.lede": "The Homming alpha is by invitation only. If you received an invitation, open the link in your invitation message."
     },
     ko: {
       status: "조용히 만드는 중 · 2026",
       eyebrow: "아직은 조용한 기술 스튜디오",
       h1a: "삶을 이루는", h1b: "<em>관계</em>를", h1c: "설계합니다.",
       lede: "호밍은 사람이 자기 자신과, 그리고 가장 소중한 사람들과 더 깊이 이어져 살도록 돕는 AI를 만드는 회사입니다.",
-      cta: "호밍 파일럿 테스트에 참여하기", footlink: "호밍 파일럿 테스트 참여하기",
-      "p.eyebrow": "호밍 파일럿 테스트 · 2026년 10월",
-      "p.title": "<em>호밍</em> 파일럿 테스트에 함께해 주세요",
-      "p.lede": "호밍은 카카오톡 안에서 부모님과 자녀 사이를 이어 주는 AI입니다. 이메일 주소를 남겨 주시면 파일럿 테스트 참여에 관해 연락드리겠습니다.",
-      "p.kakao": "카카오톡에서 호밍 친구 추가",
-      "p.note": "연락드린 뒤 연결 코드를 카카오톡으로 보내 드립니다. 그 전까지 호밍은 인사만 합니다.",
-      "f.email": "이메일 주소", "f.emailHint": "연락받을 수 있는 이메일 주소를 입력해 주세요", "f.emailPh": "you@example.com",
-      "f.who": "어느 쪽이신가요?", "f.senior": "어르신 본인", "f.child": "자녀",
-      "c.what": "받는 정보", "c.whatV": "이메일 주소, 어르신인지 자녀인지",
-      "c.why": "쓰는 곳", "c.whyV": "파일럿 테스트 참여 안내, 구글 캘린더·Gmail 연결 준비",
-      "c.keep": "보관 기간", "c.keepV": "파일럿 테스트가 끝나면 지웁니다",
-      "c.no": "신청 조건", "c.noV": "이 양식으로 신청하려면 동의가 필요합니다.",
-      "c.agree": "이메일과 참여 역할을 파일럿 테스트 참여 안내 및 구글 연결 준비에 이용하는 데 동의합니다. (필수)",
-      "f.send": "신청하기",
-      "p.done": "신청이 접수됐습니다", "p.doneSub": "시작 전에 연락드리겠습니다. 고맙습니다.",
-      "m.email": "254자 이내의 올바른 이메일 주소를 입력해 주세요.",
-      "m.unavailable": "신청 폼이 준비되지 않았습니다. 페이지를 새로고침해 주세요.",
-      "m.role": "어르신인지 자녀인지 골라 주세요.",
-      "m.consent": "위에 안내한 이메일과 참여 역할의 이용에 동의해 주세요.",
-      "m.sending": "보내는 중입니다…",
-      "m.429": "잠시 뒤 다시 눌러 주세요.",
-      "m.400": "입력한 내용을 다시 확인해 주세요.",
-      "m.fail": "지금은 신청을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
-      "m.net": "인터넷 연결을 확인하고 다시 눌러 주세요."
+      footlink: "알파 테스트 안내",
+      "p.title": "호밍 알파 테스트",
+      "p.lede": "호밍 알파 테스트는 초대받은 분만 참여할 수 있습니다. 초대를 받으셨다면 안내 메시지의 링크를 열어 주세요."
     }
   };
   var KEY = "homming_lang";
@@ -740,21 +599,12 @@
       var k = nodes[i].getAttribute("data-i18n");
       if (d[k] !== undefined) nodes[i].innerHTML = d[k];
     }
-    var ph = document.querySelectorAll("[data-i18n-ph]");
-    for (var j = 0; j < ph.length; j++) {
-      var pk = ph[j].getAttribute("data-i18n-ph");
-      if (d[pk] !== undefined) ph[j].setAttribute("placeholder", d[pk]);
-    }
     var buttons = document.querySelectorAll(".lang button");
     for (var b = 0; b < buttons.length; b++) {
       buttons[b].setAttribute("aria-pressed", buttons[b].getAttribute("data-lang") === lang ? "true" : "false");
     }
     document.title = lang === "ko" ? "호밍 homming" : "homming";
   }
-  window.__hommingText = function (key) {
-    var lang = document.documentElement.lang === "ko" ? "ko" : "en";
-    return (I18N[lang] || I18N.en)[key] || I18N.en[key] || "";
-  };
   var current = pick();
   apply(current);
   var toggles = document.querySelectorAll(".lang button");
@@ -768,59 +618,5 @@
 })();
 </script>
 
-<script>
-/* Pilot invitation request. Keep the API's legacy gmail payload key. */
-(function () {
-  var API = "https://34-64-159-124.sslip.io/api/signup";
-  var form = document.getElementById("signup");
-  var msg = document.getElementById("msg");
-  var send = document.getElementById("send");
-  if (!form) return;
-  var emailInput = form.elements.namedItem("email");
-  var consentInput = form.elements.namedItem("consent");
-  var fields = document.getElementById("signup-fields");
-  var unavailable = document.getElementById("signup-unavailable");
-  if (!emailInput || !consentInput || !fields || !unavailable || !msg || !send || typeof window.fetch !== "function") return;
-  function text(key) { return window.__hommingText ? window.__hommingText(key) : key; }
-  function say(key, isError) {
-    msg.setAttribute("data-message-key", key || "");
-    msg.textContent = key ? text(key) : "";
-    msg.className = isError ? "msg error" : "msg";
-  }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    emailInput.removeAttribute("aria-invalid");
-    consentInput.removeAttribute("aria-invalid");
-    emailInput.value = emailInput.value.trim();
-    var email = emailInput.value.toLowerCase();
-    var role = (form.querySelector("input[name=role]:checked") || {}).value;
-    if (!emailInput.checkValidity() || email.length > emailInput.maxLength) {
-      emailInput.setAttribute("aria-invalid", "true");
-      say("m.email", true); emailInput.focus(); return;
-    }
-    if (!role) { say("m.role", true); form.querySelector("input[name=role]").focus(); return; }
-    if (!consentInput.checked) {
-      consentInput.setAttribute("aria-invalid", "true");
-      say("m.consent", true); consentInput.focus(); return;
-    }
-    send.disabled = true;
-    say("m.sending", false);
-    fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ gmail: email, role: role, consent: true })
-    }).then(function (r) {
-      if (r.ok) { form.classList.add("sent"); document.getElementById("done").focus(); return; }
-      if (r.status === 429) { say("m.429", true); }
-      else if (r.status === 400 || r.status === 422) { say("m.400", true); }
-      else { say("m.fail", true); }
-      send.disabled = false;
-    }).catch(function () { say("m.net", true); send.disabled = false; });
-  });
-  // No input or native submission is available until the handler above is installed.
-  fields.disabled = false;
-  unavailable.hidden = true;
-})();
-</script>
 </body>
 </html>
