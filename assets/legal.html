@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Homming · Legal information / 약관 및 개인정보 안내</title>
+  <style>
+    body{max-width:34rem; margin:10vh auto; padding:0 1.5rem; background:#FBF7F1; color:#1A1614; font:1rem/1.5 system-ui,sans-serif}
+    a{display:block; width:fit-content; color:inherit; padding:.75rem 0; text-underline-offset:.25em}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Homming</h1>
+    <nav lang="ko" aria-label="약관 및 개인정보 안내">
+      <a data-path="/terms" href="https://api.prod.homm.ing/start/terms?lang=ko#terms" rel="noreferrer">서비스 이용약관</a>
+      <a data-path="/privacy" href="https://api.prod.homm.ing/start/terms?lang=ko#privacy" rel="noreferrer">개인정보 처리방침</a>
+      <a data-path="/health-data" href="https://api.prod.homm.ing/start/health-data?lang=ko" rel="noreferrer">건강정보 처리방침</a>
+    </nav>
+    <nav lang="en" aria-label="Legal information">
+      <a data-path="/terms" href="https://api.prod.homm.ing/start/terms?lang=en#terms" rel="noreferrer">Terms of Service</a>
+      <a data-path="/privacy" href="https://api.prod.homm.ing/start/terms?lang=en#privacy" rel="noreferrer">Privacy Policy</a>
+      <a data-path="/health-data" href="https://api.prod.homm.ing/start/health-data?lang=en" rel="noreferrer">Consumer Health Data Privacy Policy</a>
+    </nav>
+  </main>
+  <script>
+    // Choose a fixed link. Never pass the visitor's URL, query or fragment to the API.
+    let lang = new URLSearchParams(location.search).get("lang");
+    if (lang !== "en" && lang !== "ko") {
+      try { lang = localStorage.getItem("homming_lang"); } catch (_) {}
+    }
+    if (lang !== "en" && lang !== "ko") lang = navigator.language.startsWith("ko") ? "ko" : "en";
+    const links = document.querySelectorAll('nav[lang="' + lang + '"] a');
+    for (const link of links) {
+      if (link.dataset.path === location.pathname) location.replace(link.href);
+    }
+  </script>
+</body>
+</html>

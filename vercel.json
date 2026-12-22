@@ -7,5 +7,10 @@
       "destination": "/#pilot",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    { "source": "/terms", "destination": "/assets/legal" },
+    { "source": "/privacy", "destination": "/assets/legal" },
+    { "source": "/health-data", "destination": "/assets/legal" }
   ]
 }
