@@ -246,6 +246,12 @@
     font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--ink-500);
   }
+  .legal-links{
+    grid-column:1 / -1; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 24px;
+    font:500 14px/1.5 var(--sans);
+  }
+  .legal-links a{color:var(--ink-900); padding:8px 0; text-underline-offset:4px;}
+  .legal-links a:focus-visible{outline:2px solid currentColor; outline-offset:3px;}
   .foot-right{text-align: right;}
   .pilot-link{color: var(--ink-700); text-decoration: none; border-bottom: 1px solid var(--ink-300); padding-bottom: 2px; letter-spacing: 0.08em;}
   .pilot-link:hover, .pilot-link:focus-visible{color: var(--ink-900); border-color: var(--ink-900);}
@@ -445,6 +451,11 @@
       <div class="foot-right">
         © Homming · v0.1
       </div>
+      <nav class="legal-links" aria-label="Legal information / 약관 및 개인정보 안내">
+        <a href="https://api.prod.homm.ing/start/terms?lang=en#terms" data-i18n="legal.terms" rel="noreferrer" referrerpolicy="no-referrer">Terms of Service</a>
+        <a href="https://api.prod.homm.ing/start/terms?lang=en#privacy" data-i18n="legal.privacy" rel="noreferrer" referrerpolicy="no-referrer">Privacy Policy</a>
+        <a href="https://api.prod.homm.ing/start/health-data?lang=en" data-i18n="legal.health" rel="noreferrer" referrerpolicy="no-referrer">Consumer Health Data Privacy Policy</a>
+      </nav>
     </footer>
 
 </div>
@@ -663,6 +674,7 @@
 (function () {
   var I18N = {
     en: {
+      "legal.terms": "Terms of Service", "legal.privacy": "Privacy Policy", "legal.health": "Consumer Health Data Privacy Policy",
       status: "Quietly in the making · 2026",
       eyebrow: "A stealth technology studio",
       h1a: "Designing the", h1b: "<em>relationships</em>", h1c: "that shape our lives.",
@@ -694,6 +706,7 @@
     },
     ko: {
       status: "조용히 만드는 중 · 2026",
+      "legal.terms": "서비스 이용약관", "legal.privacy": "개인정보 처리방침", "legal.health": "건강정보 처리방침",
       eyebrow: "아직은 조용한 기술 스튜디오",
       h1a: "삶을 이루는", h1b: "<em>관계</em>를", h1c: "설계합니다.",
       lede: "호밍은 사람이 자기 자신과, 그리고 가장 소중한 사람들과 더 깊이 이어져 살도록 돕는 AI를 만드는 회사입니다.",
@@ -735,6 +748,10 @@
   function apply(lang) {
     var d = I18N[lang] || I18N.en;
     document.documentElement.lang = lang;
+    var legalLinks = document.querySelectorAll(".legal-links a");
+    for (var l = 0; l < legalLinks.length; l++) {
+      legalLinks[l].search = "?lang=" + lang;
+    }
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
       var k = nodes[i].getAttribute("data-i18n");
